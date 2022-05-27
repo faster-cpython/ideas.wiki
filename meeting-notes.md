@@ -1,5 +1,12 @@
+> NOTE: we aren't actually using this anymore to record meeting notes.
 
-2021-07-26 - sync meeting
+(top is newest)
+
+## \<DATE> - ...
+
+* ...
+
+## 2021-07-26 - sync meeting
 
 * Eric wrapped up work on running pyston benchmarks with pyperformance
    * will discuss with Victor when available
