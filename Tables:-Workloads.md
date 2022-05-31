@@ -41,7 +41,7 @@ We can use them as examples:
 |   |   |   |
 
 The dominant features in those benchmarks are enumerated
-on [the features page](Tables:-Features).
+on [the features page](https://github.com/faster-cpython/ideas/wiki/Tables:-Features).
 
 
-Also see the [per-benchmark tables](Tables:-Benchmarks).
+Also see the [per-benchmark tables](https://github.com/faster-cpython/ideas/wiki/Tables:-Benchmarks).
