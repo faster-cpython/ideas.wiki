@@ -28,11 +28,11 @@ Stdlib:
 |---|---|---|
 |   |   |   |
 
-Dominant Features in [Workload Benchmarks](Tables:-Workloads):
+Dominant Features in [Workload Benchmarks](https://github.com/faster-cpython/ideas/wiki/Tables:-Workloads):
 
 | feature | benchmark(s) | ... |
 |---|---|---|
 |   |   |   |
 
 
-Also see the [per-benchmark tables](Tables:-Benchmarks).
+Also see the [per-benchmark tables](https://github.com/faster-cpython/ideas/wiki/Tables:-Benchmarks).
