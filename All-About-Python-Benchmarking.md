@@ -139,7 +139,7 @@ XXX practical concerns:
 * benchmarks for features/workloads that are fundamentally non-deterministic
 
 Related:
-* [per-benchmark tables](tables-benchmarks)
+* [per-benchmark tables](https://github.com/faster-cpython/ideas/wiki/Tables:-Benchmarks)
 
 ### Adding New Benchmarks
 
