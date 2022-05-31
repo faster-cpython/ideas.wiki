@@ -23,8 +23,8 @@ The set of benchmarks that ships with pyperformance:
 |  |  |  |  |
 
 Related:
-* [per-workload tables](Tables:-Workloads)
-* [per-feature tables](Tables:-Features)
+* [per-workload tables](https://github.com/faster-cpython/ideas/wiki/Tables:-Workloads)
+* [per-feature tables](https://github.com/faster-cpython/ideas/wiki/Tables:-Features)
 
 
 ## pyston
