@@ -17,6 +17,76 @@ See the [benchmarking page](All-About-Python-Benchmarking#Workloads) for a discu
 | Numeric | | Numeric workloads (in pure Python, without common numeric libraries) | |
 | Puzzles | | Puzzles, often derived from standard cross-language benchmarks, often exercising graph-like data structures | |
 
+Alternative (top-level/app focus):
+| workload | sub-workload | description | examples | ... | ... |
+|---|---|---|---|---|---|
+| one-off | | | | | |
+| | quick script | | | | |
+| | REPL | | | | |
+| | instruction (edu) | | | | |
+| | demo | | | | |
+| Jupyter | | | | | |
+| tool (CLI) | | | | | |
+| | script | | | | |
+| | app | | | | |
+| | client (front-end only) | | | | |
+| | library-as-script | | | | |
+| tool (GUI) | | | | | e.g. via tkinter or pyqt |
+| | self-contained | | | | |
+| | front-end only | | | | |
+| devops | | | | | |
+| | short-running tools | | | | |
+| | long-running tools | | | | |
+| automation | | | | | |
+| "web" | | | | | |
+| | static site | | | | |
+| | dynamic site | | | | |
+| | "function" | | | | |
+| | service API | | | | |
+| data science | | | | | |
+| | data processing | | | | |
+| | scientific computing | | | | |
+| | finance | | | | |
+| | machine learning | | | | |
+| games | | | | | |
+| | complete (e.g. via pygame) | | | | |
+| | backend (e.g. eve) | | | | |
+| ... | | | | | |
+<!--
+| | | | | | |
+-->
+* (The above is obviously incomplete and some workloads might be subdivided, combined, or moved around.)
+* (There are also usage categories that aren't quite workloads:  prototyping, adaptation (glue).)
+
+Alternative (sub-community focus):
+| community | workload | description | examples | ... | ... |
+|---|---|---|---|---|---|
+| programming hobbyist | | | | | |
+| programmer | | | | | |
+| devops | | | | | |
+| web | | | | | |
+| education | | | | | |
+| data science | | | | | |
+| scientific computing | | | | | |
+| machine learning | | | | | |
+| finance | | | | | |
+| maker | | | | | |
+| embedded hardware | | | | | |
+| games | | | | | |
+| automation | | | | | |
+| enterprise | | | | | |
+| ... | | | | | |
+
+XXX Workloads can be sub-categorized by the resources they use:
+| resource | ... |
+|---|---|
+| filesystem | |
+| network | |
+| database | |
+| SCM repo | |
+| library (Python) | |
+| library (non-Python) | |
+| | |
 
 ## Stdlib Applications
 
