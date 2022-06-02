@@ -2,33 +2,20 @@ See the [benchmarking page](All-About-Python-Benchmarking#Workloads) for a discu
 
 ## Top-level Workloads
 
-| workload | category | ...|
-|---|---|---|
-| Web | Workloads used in typical server-side web applications |   |
-| Image rasterization | Generating images from a vector form | |
-| Cryptography | Calculating cryptographic hashes and ciphers | |
-| Commandline | Workloads import to cli apps, such as application startup | |
-| Numeric | Numeric workloads (in pure Python, without common numeric libraries) | |
-| Puzzles | Puzzles, often derived from standard cross-language benchmarks, often exercising graph-like data structures | |
-
-## Sub-workloads
-
-### Web workload
-
-| sub-workload | ...|
-|---|---|
-| Template rendering | Rendering HTML using a template language |
-| HTML parsing | Parsing HTML content |
-| JSON handling | Time to serialize and deserialize JSON |
-| Regular expressions | Common regular expression uses for web applications |
-| Database | Common database workloads in web applications |
-| HTTP server | Cost of serving HTTP requests |
-
-### workload Y
-
-| sub-workload | ...|
-|---|---|
-|   |   |
+| workload | sub-workload | category | ...|
+|---|---|---|---|
+| Web | | Workloads used in typical server-side web applications | |
+| | Template rendering | Rendering HTML using a template language |
+| | HTML parsing | Parsing HTML content |
+| | JSON handling | Time to serialize and deserialize JSON |
+| | Regular expressions | Common regular expression uses for web applications |
+| | Database | Common database workloads in web applications |
+| | HTTP server | Cost of serving HTTP requests |
+| Image rasterization | | Generating images from a vector form | |
+| Cryptography | | Calculating cryptographic hashes and ciphers | |
+| Commandline | | Workloads import to cli apps, such as application startup | |
+| Numeric | | Numeric workloads (in pure Python, without common numeric libraries) | |
+| Puzzles | | Puzzles, often derived from standard cross-language benchmarks, often exercising graph-like data structures | |
 
 
 ## Stdlib Applications
