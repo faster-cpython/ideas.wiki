@@ -2,7 +2,7 @@ See the [benchmarking page](All-About-Python-Benchmarking#Workloads) for a discu
 
 ## Top-level Workloads
 
-| workload | sub-workload | category | ...|
+| workload | sub-workload | description | ...|
 |---|---|---|---|
 | Web | | Workloads used in typical server-side web applications | |
 | | Template rendering | Rendering HTML using a template language |
