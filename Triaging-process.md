@@ -9,6 +9,10 @@ We try to use the columns as follows:
 - **In review**: A PR is up for review. As a team we should periodically consult this list and help by reviewing to keep things moving forward.
 - **Done**
 
+## Issue labels
+
+- **Target version**: Issues labeled with a target Python version indicate the core work we would like to land in that version.
+
 ## Discussions
 
 We initially used Github's [Discussions feature](https://github.com/faster-cpython/ideas/discussions) to discuss new ideas, especially when we weren't sure if they would bear out. In practice, since discussions can't be "closed" this has resulted in a long list of things, without a clear sense of which are actionable. To move on from this:
