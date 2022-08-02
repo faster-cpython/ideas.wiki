@@ -115,6 +115,11 @@ graph LR
     end
 
 %% Links and colors
+    click TrackRefsInC "https://github.com/faster-cpython/ideas/issues/441"
+    click OptRefsInC "https://github.com/faster-cpython/ideas/issues/442"
+    click Deferred "https://github.com/faster-cpython/ideas/issues/443"
+    click StaticRefcntReduction "https://github.com/faster-cpython/ideas/issues/444"
+
     click MergeDictValuePointers "https://github.com/python/cpython/pull/95278"
     style MergeDictValuePointers fill:#88f
 ```
