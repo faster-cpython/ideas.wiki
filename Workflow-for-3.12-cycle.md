@@ -44,7 +44,7 @@ graph LR
     SmallGCHead("One word GC header")
     
     MergeDictValuePointers("Merge managed dict and values<br/>pointer into one word")
-    
+ 
     TrackRefsInC("Identify flow of references in C")
     
     OptRefsInC("Optimize flow of references in C,<br/>transferring ownership when needed")
@@ -113,4 +113,8 @@ graph LR
     Deferred --> ReducedRefcount
     StaticRefcntReduction --> ReducedRefcount
     end
+
+%% Links and colors
+    click MergeDictValuePointers "https://github.com/python/cpython/pull/95278"
+    style MergeDictValuePointers fill:#88f
 ```
