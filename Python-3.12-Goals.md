@@ -24,9 +24,9 @@ There are [a number of opportunities for decreasing the size of Python object st
 
 In addition to the above projects, the team is contributing to the overall quality of the CPython codebase:
 
-- Making it easier to write tests for the compiler.
-- Proactively monitoring code coverage of the CPython test suite at the C level.
+- Making the compiler easier to maintainable and test by reducing coupling of the different compilation stages.
+- Proactively monitoring and improving code coverage of the CPython test suite at the C level.
 - Improving the pyperformance benchmarking suite to include more representative real-world workloads.
-- Assisting with CPython issues and PRs with the "performance" label.
+- Assisting with CPython issues and PRs, in particular those that are related to performance.
 - Increasing our set of standard benchmarking machines and results to include macOS and Windows.
 - Continuing to collaborate with major projects that make use of Python internals to help them adapt to changes in the CPython interpreter.
