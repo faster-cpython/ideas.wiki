@@ -124,6 +124,8 @@ graph LR
     click SpecSeq "https://github.com/faster-cpython/ideas/issues/67"
     click SpecClass "https://github.com/python/cpython/pull/31707"
 
+    click 380 "https://github.com/python/cpython/pull/31968"
+
     click MergeDictValuePointers "https://github.com/python/cpython/pull/95278"
     style MergeDictValuePointers fill:#88f
 ```
