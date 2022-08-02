@@ -120,6 +120,10 @@ graph LR
     click Deferred "https://github.com/faster-cpython/ideas/issues/443"
     click StaticRefcntReduction "https://github.com/faster-cpython/ideas/issues/444"
 
+    click ShimFrame "https://github.com/faster-cpython/ideas/issues/436"
+    click SpecSeq "https://github.com/faster-cpython/ideas/issues/67"
+    click SpecClass "https://github.com/python/cpython/pull/31707"
+
     click MergeDictValuePointers "https://github.com/python/cpython/pull/95278"
     style MergeDictValuePointers fill:#88f
 ```
