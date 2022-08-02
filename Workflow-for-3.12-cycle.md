@@ -1,5 +1,5 @@
 ```mermaid
-graph TB
+graph LR
 
 %% High level goals
 
@@ -13,51 +13,51 @@ graph TB
 
 %% Tasks
 
-    Compiler("Bytecode compiler enhancements -- <b>Irit</b>")
+    Compiler("Bytecode compiler enhancements<br/><b>Irit</b>")
     
-    StaticRefcntReduction("Use static analysis to reduce reference count operations")
+    StaticRefcntReduction("Use static analysis to reduce<br/>reference count operations")
 
-    SpecSeq("Specialize FOR_ITER for sequences -- <b>Dennis</b>")
+    SpecSeq("Specialize FOR_ITER for sequences<br/><b>Dennis</b>")
 
     SpecGen("Specialize FOR_ITER for generator")
     
     SpecClass("Specialize CALL for Python classes")
     
-    CtoPy("Identify main sources of calls to PyEval_EvalFrame")
+    CtoPy("Identify main sources of<br/>calls to PyEval_EvalFrame")
 
-    ShimFrame("Shim frames on entry to PyEval_EvalDefault")
+    ShimFrame("Shim frames on entry<br/>to PyEval_EvalDefault")
 
     SpecSend("Specialize SEND")
     
     SatRefcnt("Saturating refcounts")
 
-    380("Move PEP 380 logic into compiler -- <b>Brandt</b> ")
+    380("Move PEP 380 logic into compiler<br/><b>Brandt</b> ")
 
-    EncapsulateGIL("Encapasulate GIL code and move it out of ceval.c")
+    EncapsulateGIL("Encapasulate GIL code and<br/>move it out of ceval.c")
 
-    OpcodesOwnFile("Move opcode definitions to their own file and generate PyEval_EvalDefault")
+    OpcodesOwnFile("Move opcode definitions to their own file<br/>and generate PyEval_EvalDefault")
 
-    CycleGC("Improve cycle GC -- Task needs breaking up")
+    CycleGC("Improve cycle GC<br/>(Task needs breaking up)")
 
     MiniOps("Breakup instruction definitions into 'mini-ops'")
     
     SmallGCHead("One word GC header")
     
-    MergeDictValuePointers("Merge managed dict and values pointer into one word")
+    MergeDictValuePointers("Merge managed dict and values<br/>pointer into one word")
     
     TrackRefsInC("Identify flow of references in C")
     
-    OptRefsInC("Optimize flow of references in C, transferring ownership when needed")
+    OptRefsInC("Optimize flow of references in C,<br/>transferring ownership when needed")
     
-    GuardOpt("Optimize traces: Guard stengthening and elimination")
+    GuardOpt("Optimize traces:<br/>Guard stengthening and elimination")
     
-    AllocSinking("Optimize traces: Allocation elimination")
+    AllocSinking("Optimize traces:<br/>Allocation elimination")
     
     AllBranchesForward("Only unconditional jumps should go backwards")
     
     HotSpotDetection("Detect hotspots in code")
     
-    TraceProjection("Trace projection: Create traces from hotspots")
+    TraceProjection("Trace projection:<br/>Create traces from hotspots")
     
     TraceEval("Trace interpreter")
     
@@ -67,32 +67,19 @@ graph TB
     
     StaticRefcntReduction("Static reduction in refcount operations")
     
-    WebAssemblyFriendlyInterpreter("Generate version of the interpreter better suited to emscripten and web assembly")
+    WebAssemblyFriendlyInterpreter("Generate version of the interpreter better<br/>suited to emscripten and web assembly")
 
 %% Dependencies
 
+    380 --> OpcodesOwnFile
+    380 --> SpecSend
+
+    subgraph Trace optimized interpreter
     AllBranchesForward --> HotSpotDetection
     HotSpotDetection --> TraceProjection
-    Compiler --> StaticRefcntReduction
-    Deferred --> StaticRefcntReduction
-    Deferred --> ReducedRefcount
-    StaticRefcntReduction --> ReducedRefcount
-    ShimFrame --> SpecGen
-    SpecGen --> SpecSend
-    SatRefcnt --> SmallGCHead
-    CtoPy --> ShimFrame
-    SpecSeq --> SpecGen
     OpcodesOwnFile --> MiniOps
-    380 --> OpcodesOwnFile
     EncapsulateGIL --> OpcodesOwnFile
     OpcodesOwnFile --> WebAssemblyFriendlyInterpreter
-    380 --> SpecSend
-    MergeDictValuePointers --> CompactObject
-    SmallGCHead --> CompactObject
-    TrackRefsInC --> OptRefsInC
-    OptRefsInC --> ReducedRefcount
-    SpecSend --> SpecDone
-    SpecClass --> SpecDone
     OptAPI --> TraceProjection
     MiniOps --> TraceProjection
     TraceProjection --> TraceEval
@@ -101,4 +88,29 @@ graph TB
     TraceEval --> AllocSinking
     GuardOpt --> Traces
     AllocSinking --> Traces
+    end
+
+    subgraph Specialization
+    CtoPy --> ShimFrame
+    SpecSeq --> SpecGen
+    ShimFrame --> SpecGen
+    SpecGen --> SpecSend
+    SpecSend --> SpecDone
+    SpecClass --> SpecDone
+    end
+
+    subgraph Compact Objects
+    SatRefcnt --> SmallGCHead
+    MergeDictValuePointers --> CompactObject
+    SmallGCHead --> CompactObject
+    end
+
+    subgraph Reduced Reference Count Overhead
+    TrackRefsInC --> OptRefsInC
+    OptRefsInC --> ReducedRefcount
+    Compiler --> StaticRefcntReduction
+    Deferred --> StaticRefcntReduction
+    Deferred --> ReducedRefcount
+    StaticRefcntReduction --> ReducedRefcount
+    end
 ```
