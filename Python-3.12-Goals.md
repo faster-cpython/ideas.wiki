@@ -20,7 +20,9 @@ We have done an [analysis of which bytecodes would benefit the most from special
 
 There are [a number of opportunities for decreasing the size of Python object structs](https://github.com/faster-cpython/ideas/discussions/125). Since they are used so frequently, this benefits not just overall memory usage, but cache coherency as well. We plan to implement the most promising of these ideas for 3.12.
 
-## Code quality and stability
+There are some tradeoffs between backward compatibility and performance here that is likely to result in a PEP to build consensus.
+
+## API stability
 
 In addition to the above projects, the team is contributing to the overall quality of the CPython codebase:
 
