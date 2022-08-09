@@ -1,4 +1,4 @@
-**WIP**
+**Subject to change**
 
 This is a short summary of the major themes of work that the Faster CPython plans to land in 3.12.
 
