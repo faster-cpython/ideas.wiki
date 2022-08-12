@@ -2,11 +2,11 @@
 
 This is a short summary of the major themes of work that the Faster CPython plans to land in 3.12.
 
-## Tracing optimizer
+## Trace optimizer
 
-While the speed improvements in 3.11 mainly involved replacing individual opcodes with faster context-specific ones (adaptive opcode specialization), the next big set of improvements will come from optimizing runs of multiple opcodes. To enable this, many of the existing high-level opcodes will be replaced with lower-level opcodes, for example, separate opcodes for reference counting and pushing/popping from the stack. These simpler opcodes will have more opportunities for optimizations, for example, by removing redundant reference count operations. These lower-level opcodes also put us closer to a set of instructions suitable for machine code generation in the future (both in CPython and third-party JIT projects).
+While the speed improvements in 3.11 mainly involved replacing individual opcodes with faster context-specific ones (adaptive opcode specialization), the next big set of improvements will come from optimizing runs of multiple opcodes. To enable this, many of the existing high-level opcodes will be replaced with lower-level opcodes, for example, separate opcodes for version number checking and reference counting. These simpler opcodes will have more opportunities for optimizations, for example, by removing redundant reference count operations. These lower-level opcodes also put us closer to a set of instructions suitable for machine code generation in the future (both in CPython and third-party JIT projects).
 
-To enable this, the interpreter loop will be generated from a declarative description. This should reduce a class of bugs related to keeping the interpreter loop in sync with some related functions (mark_stacks, stack_effect etc.), but also allow us to experiment with large changes to the interpreter loop.  For example, generating limited-purpose interpreter loops, such as with and without tracing hooks.
+To enable this, the interpreter loop will be generated from a declarative description. This should reduce a class of bugs related to keeping the interpreter loop in sync with some related functions (mark_stacks, stack_effect etc.), but also allow us to experiment with large changes to the interpreter loop.
 
 ## Multi-threaded parallelism
 
@@ -21,6 +21,10 @@ We have done an [analysis of which bytecodes would benefit the most from special
 There are [a number of opportunities for decreasing the size of Python object structs](https://github.com/faster-cpython/ideas/discussions/125). Since they are used so frequently, this benefits not just overall memory usage, but cache coherency as well. We plan to implement the most promising of these ideas for 3.12.
 
 There are some tradeoffs between backward compatibility and performance here that is likely to result in a PEP to build consensus.
+
+## Reduced memory management overhead
+
+Not only are we reducing the size of objects, we are making their layout more regular. This provide opportunities to optimize allocation and freeing of memory, as well as speeding up traversal of objects during GC and de-allocation.
 
 ## API stability
 
