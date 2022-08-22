@@ -11,6 +11,10 @@ graph LR
     
     Traces[["Projected (short) trace opimitized interpreter"]]
 
+    InterpretersInPythonCode[["Expose multiple interpreters to Python code"]]
+
+    PerInterpreterGIL[["A per-interpreter GIL"]]
+
 %% Tasks
 
     Compiler("Bytecode compiler enhancements<br/><b>Irit</b>")
@@ -69,6 +73,30 @@ graph LR
     
     WebAssemblyFriendlyInterpreter("Generate version of the interpreter better<br/>suited to emscripten and web assembly")
 
+    PEP554("PEP 554 - Multiple Interpreters in the Stdlib")
+
+    PEP554Impl("Implement PEP 554")
+
+    ExtensionIsolation("Per-interpreter isolation for extension modules")
+
+    CAnalyzer("Tooling to identify global variables in CPython code")
+
+    GlobalsCICheck("A CI check to prevent new globals in CPython code")
+
+    ConsolidateGlobals("Consolidate global state to _PyRuntimeState")
+
+    ImmortalObjects("PEP 683 - immortal objects")
+
+    Mimalloc("mimalloc")
+
+    InterpreterIsolation("Interpreter isolation (_PyRuntimeState -> PyInterpreterState)")
+
+    InterpretersAPI("Per-interpreter config & func to specify restrictions")
+
+    InterpreterRestrictions("Restrictions on interpreter capability (e.g. no threading)")
+
+    PEP684("PEP 684 - A Per-Interpreter GIL")
+
 %% Dependencies
 
     380 --> OpcodesOwnFile
@@ -114,6 +142,23 @@ graph LR
     StaticRefcntReduction --> ReducedRefcount
     end
 
+    subgraph Multi-core Python
+    ExtensionIsolation --> PerInterpreterGIL
+    CAnalyzer --> ConsolidateGlobals
+    CAnalyzer --> GlobalsCICheck
+    GlobalsCICheck --> PerInterpreterGIL
+    ConsolidateGlobals --> InterpreterIsolation
+    ImmortalObjects --> InterpreterIsolation
+    Mimalloc --> InterpreterIsolation
+    InterpreterIsolation --> PerInterpreterGIL
+    InterpretersAPI --> InterpreterRestrictions
+    InterpreterRestrictions --> PerInterpreterGIL
+    PEP684 --> PerInterpreterGIL
+
+    PEP554 --> PEP554Impl
+    PEP554Impl --> InterpretersInPythonCode
+    end
+
 %% Links and colors
     click TrackRefsInC "https://github.com/faster-cpython/ideas/issues/441"
     click OptRefsInC "https://github.com/faster-cpython/ideas/issues/442"
@@ -128,4 +173,8 @@ graph LR
 
     click MergeDictValuePointers "https://github.com/python/cpython/pull/95278"
     style MergeDictValuePointers fill:#88f
+
+    click PEP554 "https://peps.python.org/pep-0554/"
+    click ImmortalObjects "https://peps.python.org/pep-0683/"
+    click PEP684 "https://peps.python.org/pep-0684/"
 ```
