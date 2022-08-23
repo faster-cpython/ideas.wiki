@@ -37,7 +37,7 @@ graph LR
 
     380("Move PEP 380 logic into compiler<br/><b>Brandt</b> ")
 
-    EncapsulateGIL("Encapasulate GIL code and<br/>move it out of ceval.c")
+    EncapsulateGIL("Encapasulate GIL code and<br/>move it out of ceval.c #93177")
 
     OpcodesOwnFile("Move opcode definitions to their own file<br/>and generate PyEval_EvalDefault")
 
