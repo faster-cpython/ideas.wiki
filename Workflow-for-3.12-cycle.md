@@ -61,8 +61,8 @@
 
 ## Compact objects
 
-- [ ] **Merge managed dict and values
-  pointer into one word**
+- [x] Merge managed dict and values
+  pointer into one word
 
 - [ ] One word GC header
 
