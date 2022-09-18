@@ -4,84 +4,84 @@
 
 ## A per-interpreter GIL
 
-- Per-interpreter isolation for extension modules
+- [ ] Per-interpreter isolation for extension modules
 
-- A CI check to prevent new globals in CPython code
+- [ ] A CI check to prevent new globals in CPython code
 
-  - Tooling to identify global variables in CPython code
+  - [ ] Tooling to identify global variables in CPython code
 
-- Interpreter isolation (_PyRuntimeState -> PyInterpreterState)
+- [ ] Interpreter isolation (_PyRuntimeState -> PyInterpreterState)
 
-  - Consolidate global state to _PyRuntimeState
+  - [ ] Consolidate global state to _PyRuntimeState
 
-    - Tooling to identify global variables in CPython code _(also above)_
+    - [ ] Tooling to identify global variables in CPython code _(also above)_
 
-  - PEP 683 - immortal objects
+  - [ ] PEP 683 - immortal objects
 
-  - mimalloc
+  - [ ] mimalloc
 
-- Restrictions on interpreter capability (e.g. no threading)
+- [ ] Restrictions on interpreter capability (e.g. no threading)
 
-  - Per-interpreter config & func to specify restrictions
+  - [ ] Per-interpreter config & func to specify restrictions
 
-- PEP 684: A Per-interpreter GIL
+- [ ] PEP 684: A Per-interpreter GIL
 
 ## Expose multiple interpreters to Python code
 
-- Implement PEP 554
+- [ ] Implement PEP 554
 
-  - PEP 554 - Multiple Interpreters in the Stdlib
+  - [ ] PEP 554 - Multiple Interpreters in the Stdlib
 
 
 # Reduced Reference Count Overhead
 
 ## Reduced reference counting overhead
 
-- Optimize flow of references in C,
+- [ ] Optimize flow of references in C,
   transferring ownership when needed
 
-  - Identify flow of references in C
+  - [ ] Identify flow of references in C
 
-- Static reduction in refcount operations
+- [ ] Static reduction in refcount operations
 
-  - Bytecode compiler enhancements
+  - [ ] Bytecode compiler enhancements
     **Irit**
 
-  - Deferred reference counts
+  - [ ] Deferred reference counts
 
-- Deferred reference counts _(also above)_
+- [ ] Deferred reference counts _(also above)_
 
 
 # Compact Objects
 
 ## Compact objects
 
-- **Merge managed dict and values
+- [ ] **Merge managed dict and values
   pointer into one word**
 
-- One word GC header
+- [ ] One word GC header
 
-  - Saturating refcounts
+  - [ ] Saturating refcounts
 
 
 # Specialization
 
 ## Finish specialization
 
-- Specialize SEND
+- [ ] Specialize SEND
 
-  - Specialize FOR_ITER for generator
+  - [ ] Specialize FOR_ITER for generator
 
-    - Specialize FOR_ITER for sequences
+    - [ ] Specialize FOR_ITER for sequences
       **Dennis**
 
-    - Shim frames on entry
+    - [ ] Shim frames on entry
       to PyEval_EvalDefault
 
-      - Identify main sources of
+      - [ ] Identify main sources of
         calls to PyEval_EvalFrame
 
-  - Move PEP 380 logic into compiler **Brandt**
+  - [ ] Move PEP 380 logic into compiler **Brandt**
 
 
 # Trace optimized interpreter
