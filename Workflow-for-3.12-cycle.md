@@ -88,7 +88,48 @@
 
 ## Projected (short) trace opimized interpreter
 
-TBD
+- [ ] Optimize traces:
+  Guard stengthening and elimination
+
+  - [ ] Trace interpreter _(also below)_
+
+- [ ] Optimize traces:
+  Allocation elimination
+
+  - [ ] Trace interpreter
+
+    - [ ] Breakup instruction definitions into 'mini-ops' _(see below)_
+
+    - [ ] Trace projection:
+      Create traces from hotspots
+
+      - [ ] Detect hotspots in code
+
+        - [ ] Only unconditional jumps should go backwards
+
+      - [ ] Implement optimizer API
+
+      - [ ] Generate version of the interpreter better
+        suited to emscripten and web assembly
+
+      - [ ] Breakup instruction definitions into 'mini-ops'
+
+        - [ ] Move opcode definitions to their own file
+          and generate PyEval_EvalDefault _(also below)_
+
+          - [ ] Move PEP 380 logic into compiler
+            **Brandt** _(also above)_
+
+        - [ ] Encapasulate GIL code and
+          move it out of ceval.c #93177
+
+- [ ] Generate version of the interpreter better
+  suited to emscripten and web assembly
+  _(goal without dependents?)_
+
+  - [ ] Move opcode definitions to their own file
+    and generate PyEval_EvalDefault _(also above)_
+
 
 
 
