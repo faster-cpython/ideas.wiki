@@ -52,6 +52,11 @@
 - [ ] Deferred reference counts _(also above)_
 
 
+# Improve cycle GC
+
+- (Task needs breaking up)
+
+
 # Compact Objects
 
 ## Compact objects
