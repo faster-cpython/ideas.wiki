@@ -254,8 +254,8 @@ graph LR
     MiniOps --> TraceProjection
     TraceProjection --> TraceEval
     MiniOps --> TraceEval
-    SafeDecref -> GuardOpt
-    SafeDecref -> AllocSinking
+    SafeDecref --> GuardOpt
+    SafeDecref --> AllocSinking
     TraceEval --> GuardOpt
     TraceEval --> AllocSinking
     GuardOpt --> Traces
