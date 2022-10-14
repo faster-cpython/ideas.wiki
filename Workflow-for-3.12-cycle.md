@@ -194,6 +194,8 @@ graph LR
     OptRefsInC("Optimize flow of references in C,<br/>transferring ownership when needed")
     
     GuardOpt("Optimize traces:<br/>Guard stengthening and elimination")
+
+    SafeDecref("Defer side effecting code in Py_DECREF()")
     
     AllocSinking("Optimize traces:<br/>Allocation elimination")
     
@@ -252,6 +254,8 @@ graph LR
     MiniOps --> TraceProjection
     TraceProjection --> TraceEval
     MiniOps --> TraceEval
+    SafeDecref -> GuardOpt
+    SafeDecref -> AllocSinking
     TraceEval --> GuardOpt
     TraceEval --> AllocSinking
     GuardOpt --> Traces
