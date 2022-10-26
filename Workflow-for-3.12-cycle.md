@@ -4,21 +4,23 @@
 
 ## A per-interpreter GIL
 
-- [ ] Per-interpreter isolation for extension modules
+- [x] Per-interpreter isolation for extension modules
+
+  - [ ] An import check for extension subinterpreter compatibility
 
 - [ ] A CI check to prevent new globals in CPython code
 
-  - [ ] Tooling to identify global variables in CPython code
+  - [x] Tooling to identify global variables in CPython code
 
 - [ ] Interpreter isolation (_PyRuntimeState -> PyInterpreterState)
 
   - [ ] Consolidate global state to _PyRuntimeState
 
-    - [ ] Tooling to identify global variables in CPython code _(also above)_
+    - [x] Tooling to identify global variables in CPython code _(also above)_
 
   - [ ] PEP 683 - immortal objects
 
-  - [ ] mimalloc
+  - [ ] mimalloc (not required)
 
 - [ ] Restrictions on interpreter capability (e.g. no threading)
 
@@ -221,6 +223,8 @@ graph LR
 
     ExtensionIsolation("Per-interpreter isolation for extension modules")
 
+    ExtensionCompatCheck("An import check for extension subinterpreter compatibility")
+
     CAnalyzer("Tooling to identify global variables in CPython code")
 
     GlobalsCICheck("A CI check to prevent new globals in CPython code")
@@ -228,8 +232,6 @@ graph LR
     ConsolidateGlobals("Consolidate global state to _PyRuntimeState")
 
     ImmortalObjects("PEP 683 - immortal objects")
-
-    Mimalloc("mimalloc")
 
     InterpreterIsolation("Interpreter isolation (_PyRuntimeState -> PyInterpreterState)")
 
@@ -287,13 +289,13 @@ graph LR
     end
 
     subgraph Multi-core Python
-    ExtensionIsolation --> PerInterpreterGIL
+    ExtensionIsolation --> ExtensionCompatCheck
+    ExtensionCompatCheck --> PerInterpreterGIL
     CAnalyzer --> ConsolidateGlobals
     CAnalyzer --> GlobalsCICheck
     GlobalsCICheck --> PerInterpreterGIL
     ConsolidateGlobals --> InterpreterIsolation
     ImmortalObjects --> InterpreterIsolation
-    Mimalloc --> InterpreterIsolation
     InterpreterIsolation --> PerInterpreterGIL
     InterpretersAPI --> InterpreterRestrictions
     InterpreterRestrictions --> PerInterpreterGIL
@@ -321,4 +323,7 @@ graph LR
     click PEP554 "https://peps.python.org/pep-0554/"
     click ImmortalObjects "https://peps.python.org/pep-0683/"
     click PEP684 "https://peps.python.org/pep-0684/"
+    style CAnalyzer fill:#88f
+    click ExtensionIsolation "https://peps.python.org/pep-0630/"
+    style ExtensionIsolation fill:#88f
 ```
