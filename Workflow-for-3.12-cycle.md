@@ -4,9 +4,7 @@
 
 ## A per-interpreter GIL
 
-- [x] Per-interpreter isolation for extension modules
-
-  - [ ] An import check for extension subinterpreter compatibility
+- [ ] PEP 684: A Per-interpreter GIL
 
 - [ ] A CI check to prevent new globals in CPython code
 
@@ -22,11 +20,13 @@
 
   - [ ] mimalloc (not required)
 
-- [ ] Restrictions on interpreter capability (e.g. no threading)
+- [x] Restrictions on interpreter capability (e.g. no threading)
 
-  - [ ] Per-interpreter config & func to specify restrictions
+  - [x] Per-interpreter config & func to specify restrictions
 
-- [ ] PEP 684: A Per-interpreter GIL
+- [x] Per-interpreter isolation for extension modules
+
+  - [ ] An import check for extension subinterpreter compatibility
 
 ## Expose multiple interpreters to Python code
 
@@ -326,4 +326,6 @@ graph LR
     style CAnalyzer fill:#88f
     click ExtensionIsolation "https://peps.python.org/pep-0630/"
     style ExtensionIsolation fill:#88f
+    style InterpretersAPI fill:#88f
+    style InterpreterRestrictions fill:#88f
 ```
