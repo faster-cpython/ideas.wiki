@@ -4,8 +4,7 @@ Author: Mark Shannon, Michael Droettboom
 
 ### Overview
 
-The plan for 3.13 is similar to early plans for 3.12.
-[3.12 plan](../3.12/README.md).
+The plan for 3.13 is similar to [early plans for 3.12](../3.12/README.md).
 
 The big difference is that we have now finished the foundational work that we need:
 
