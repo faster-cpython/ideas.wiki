@@ -38,7 +38,7 @@ The workplan is roughly as follows:
 
 Our goal for 3.13 is to reduce the time spent in the interpreter by at least 50%.
 
-[Detailed plan](https://github.com/faster-cpython/ideas/wiki/Tier-2-Optimizer-Plan).
+[Detailed plan](https://github.com/faster-cpython/ideas/issues/587).
 
 ### Copy-and-patch machine code generator
 
@@ -59,7 +59,7 @@ The main chunks of remaining work are:
   * Use the superblocks created by the new optimizer/executor API
   * Port to use the Tier 2 interpreter
 
-[Detailed plan](https://github.com/faster-cpython/ideas/wiki/Copy-and-Patch-Plan).
+[Detailed plan](https://github.com/faster-cpython/ideas/issues/588).
 
 ### Enabling subinterpreters from Python
 
@@ -67,7 +67,7 @@ Unlike the other tasks, which are mainly focused on single-threaded performance,
 
 A draft [PEP 554](https://peps.python.org/pep-0554/) already exists for this work.  The first step will be to get it updated and push for an early approval, so we can change course if necessary.
 
-[Detailed plan](https://github.com/faster-cpython/ideas/wiki/PEP-554-Plan).
+[Detailed plan](https://github.com/faster-cpython/ideas/issues/589).
 
 ### Better memory management
 
@@ -79,7 +79,7 @@ We want to:
 * Do fewer allocations by improving data structures<sup>*</sup>
 * Spend less time doing cycle GCs. This could be as simple as doing fewer collections, or as complex as implementing a new, incremental cycle finder.
 
-[Detailed plan](https://github.com/faster-cpython/ideas/wiki/Memory-Management-Plan).
+**TODO:** Create issues for investigation
 
 List our detailed strategy and workplan for improving allocation/deallocation speed and reducing cycle GC overhead.
 
